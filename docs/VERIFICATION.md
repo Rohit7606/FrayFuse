@@ -32,6 +32,20 @@ The [live walkthrough](DEMO.md) exercised the trigger slider, ranking, supplier 
 
 ## Rebuild the visuals
 
-- Run `python scripts/diagrams.py` from the root. It reads committed synthetic responses and builds standalone SVGs. [Static stress](assets/stress-static.svg) carries all values without motion.
+The [generator](../scripts/diagrams.py) uses the committed synthetic responses. It embeds Latin subsets of Inter 600 and JetBrains Mono 500 from Fontsource, with each copyright notice and SIL Open Font License in the SVG metadata. System fonts cover additional symbols such as ₹. The alternate [product banner](assets/banner-product.svg) includes two views of the same unmodified allocation capture. The goal illustrations are original. [Goal 8](https://sdgs.un.org/goals/goal8) and [Goal 9](https://sdgs.un.org/goals/goal9) provide the alignment context.
+
+Install only the two artwork inputs outside the application. In PowerShell, from the repository root with the Python environment activated, use the following commands.
+
+```powershell
+$fonts = Join-Path $env:TEMP 'frayfuse-visual-fonts'
+npm install --prefix $fonts --ignore-scripts @fontsource/inter@5.3.2 @fontsource/jetbrains-mono@5.3.1
+$env:FRAYFUSE_FONTS = Join-Path $fonts 'node_modules/@fontsource'
+python scripts/diagrams.py
+```
+
+To check the numbers, follow the requests in the [demo](DEMO.md). The single intervention changes the sum of the three anchor inflows from 1,378.54 to 547.16 crore. The separate all-firm exposure delta is 278.66 crore. The ₹5 crore budget uses the allocation objective and gives (1,378.54 − 464.52) / 1,378.54 = 66.30% after rounding. The six scenes run for five seconds each. The [static map](assets/stress-static.svg) carries the baseline and payment comparison without motion.
+
+### Screenshot capture
+
 - To recapture with Ego Lite, start the live synthetic demo on port 5173. From an Ego browser Node session import [capture.mjs](../scripts/capture.mjs) by absolute file URL. The helper prints its temporary output directory. Finish its task space after inspecting the captures. Animation timing can vary, so verify that each view has settled.
 - With Sharp 0.35 available to Node, run `node scripts/gallery.cjs PATH_TO_CAPTURES`. The encoder expects eight 1680 × 1060 PNGs. It writes full-size WebP images, smaller previews and a timed sequence. The GIF is a sequence of real views, not real-time performance evidence.
