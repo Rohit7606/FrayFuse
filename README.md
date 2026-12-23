@@ -4,10 +4,12 @@
 
 **Which supplier would you fund first if a major buyer started paying late?** FrayFuse traces payment pressure through a supply network, ranks vulnerable suppliers and lets you test a funding decision against the same starting conditions.
 
-[![Verification workflow](https://img.shields.io/badge/FrayFuse-verify-012F13?labelColor=141414)](https://github.com/Rohit7606/FrayFuse/actions)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12-4A473E?labelColor=141414)](requirements.txt)
-[![React 19](https://img.shields.io/badge/React-19-4A473E?labelColor=141414)](web/package.json)
-[![Local tests, 218 passed](https://img.shields.io/badge/local_tests-218_passed-012F13?labelColor=141414)](docs/VERIFICATION.md)
+[![Python 3.12](docs/assets/badges/python.svg)](requirements.txt)
+[![FastAPI](docs/assets/badges/fastapi.svg)](docs/API.md)
+[![NetworkX](docs/assets/badges/networkx.svg)](docs/ALGORITHMS.md)
+[![React 19](docs/assets/badges/react.svg)](web/package.json)
+[![TypeScript](docs/assets/badges/typescript.svg)](web/tsconfig.app.json)
+[![219 Tests Passed](docs/assets/badges/tests.svg)](docs/VERIFICATION.md#local-observations)
 
 [Showcase](#product-showcase) · [Walkthrough](#guided-walkthrough) · [Model](#how-stress-spreads) · [Budget](#a-constrained-budget) · [Architecture](#architecture) · [Run locally](#run-locally) · [Verification](#verification) · [Docs](#documentation)
 
@@ -39,7 +41,7 @@ Team TechNix built this hackathon prototype for supply-chain analysts and procur
 | **Proposed funding** | **Result after rescoring** |
 | [![Inspect the ₹2.04 crore proposal](docs/assets/decision-preview.webp)](docs/assets/decision.webp) | [![Inspect the intervention panel](docs/assets/intervention-preview.webp)](docs/assets/intervention.webp) |
 
-**Reading the result.** The console’s summary overstates the number of band changes. Eight firms improve in fragility. Only N042 and N118 change bands.
+**After funding N042**, fragility falls for eight companies. Only N042 and N118 change risk bands.
 
 [![Live allocation for ₹4.10 crore across five suppliers](docs/assets/allocation-preview.webp)](docs/assets/allocation.webp)
 
@@ -139,9 +141,9 @@ For replay alone, run `npm run dev --prefix web`. Replay uses fixed responses an
 | Local check · 23 December 2026 | Passed | Failed | Skipped |
 | --- | ---: | ---: | ---: |
 | Python engine and API | 185 | 0 | 0 |
-| Frontend | 33 | 0 | 0 |
+| Frontend | 34 | 0 | 0 |
 
-The repeated pipeline runs produced byte-identical JSON. The production build, type check and lint commands completed. See [verification notes](docs/VERIFICATION.md) for warnings, scope and reproduction commands, and [Actions](https://github.com/Rohit7606/FrayFuse/actions) for hosted runs.
+The badge reports the 219 tests in this snapshot. The repeated pipeline runs produced byte-identical JSON. The production build, type check and lint commands completed. See [verification notes](docs/VERIFICATION.md) for warnings, scope and reproduction commands, and [Actions](https://github.com/Rohit7606/FrayFuse/actions) for hosted runs.
 
 ## Model limitations
 

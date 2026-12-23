@@ -381,11 +381,11 @@ export function Outcome({
           <div>
             <div className="ff-headline">{cr(fundedAmount)}</div>
             <p className="ff-note" style={{ marginTop: 4 }}>
-              into {shortName(fundedName)} removes {cr(delta.total_exposure_reduced_cr, 0)} of
-              exposure and moves {num(delta.nodes_improved)} companies to a better band.{' '}
-              {delta.nodes_worsened === 0
-                ? 'None got worse.'
-                : `${num(delta.nodes_worsened)} got worse.`}
+              for {shortName(fundedName)} reduces modeled exposure by{' '}
+              {cr(delta.total_exposure_reduced_cr)}. Fragility fell for {num(delta.nodes_improved)}{' '}
+              {delta.nodes_improved === 1 ? 'company' : 'companies'} and rose for{' '}
+              {delta.nodes_worsened ? num(delta.nodes_worsened) : 'none'}.{' '}
+              {num(moved.length)} {moved.length === 1 ? 'company' : 'companies'} changed risk bands.
             </p>
           </div>
 

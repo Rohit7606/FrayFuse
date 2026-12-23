@@ -4,12 +4,16 @@
 
 ## Local observations
 
-Windows, Python 3.12.2 and Node 24.22.3, seed 42. Baseline `f024815` versus the revised engine `7afc010` and console `b7c39cc`, checked 22–23 December 2026. The original environment also needed the HTTP test transport, now pinned directly.
+Windows, Python 3.12.2 and Node 24.22.3, seed 42. Baseline `f024815` versus the revised engine `7afc010` and console with the [outcome regression](../web/src/v2/components/SidePanel.test.tsx), checked 22–23 December 2026. The original environment also needed the HTTP test transport, now pinned directly.
 
 | Suite | Baseline passed | Revised passed | Failed in either | Skipped in either |
 | --- | ---: | ---: | ---: | ---: |
 | pytest, including API | 174 | 185 | 0 | 0 |
-| Vitest | 30 | 33 | 0 | 0 |
+| Vitest | 30 | 34 | 0 | 0 |
+
+The [test badge](assets/badges/tests.svg) records 185 + 34 = 219 passing tests for this revision. It is a static snapshot. When the suites change, verify the totals and update this table, the README and the badge together. See [Actions](https://github.com/Rohit7606/FrayFuse/actions) for live status.
+
+The outcome regression renders the saved N042 intervention. Eight firms have lower fragility. Only two cross a risk threshold, so the summary takes its band count from the changed rows.
 
 ```sh
 python -m pytest -q
