@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+<title id="title">Industry and infrastructure</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+<path d="M0 0L10 5L0 10Z" fill="#4A473E"/></marker>
+</defs>
+
+<rect x="0" y="0" width="120" height="120" rx="6" fill="#FD6925" stroke="none"/>
+<path d="M18 99V60L45 43V60L72 43V60L82 56V26H96V99ZM32 78H40M54 78H62M76 78H84" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

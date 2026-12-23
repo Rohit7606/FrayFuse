@@ -20,7 +20,7 @@
  * is the engine's own `propagation_depth`, revealed in order.
  */
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './console.css';
 import { STRESS_LEVELS, api, type StressStep } from './api';
 import { PAPER } from './lib/bands';
@@ -129,6 +129,9 @@ export default function Console({ ingested, onBuildPage }: Props) {
     index: number;
     step: StressStep | null;
   } | null>(null);
+  // Ignore responses from a previous slider position, step or reset.
+  const scoringVersion = useRef(0);
+  const allocationVersion = useRef(0);
   const [scoring, setScoring] = useState(false);
 
   const [intervention, setIntervention] = useState<InterveneResponse | null>(null);
@@ -279,7 +282,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
   const plan = useMemo(() => {
     if (!baseline) return null;
 
-    if (!ingested && demo) {
+    if (!ingested && demo && baseline.meta.generator === 'mockgen' && baseline.meta.seed === 42) {
       return {
         trigger: demo.trigger_node,
         watched: demo.expected_ranking[0] ?? baseline.ranking[0] ?? null,
@@ -296,7 +299,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
         ? pickTrigger(baseline.ranking, scoresById(baseline.scores), baseline.summary, index)
         : baseline.summary.stressed_origin_nodes[0] ?? null,
       watched: top,
-      intervention: top ? { node_id: top, amount_cr: cost } : null,
+      intervention: top && cost > 0 ? { node_id: top, amount_cr: cost } : null,
     };
   }, [baseline, demo, ingested, index]);
 
@@ -415,7 +418,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
         // Keep the selection inside the new ladder.
         setBudgetIndex((current) => Math.min(current, levels.length - 1));
       },
-      () => {},
+      () => { if (!cancelled) setAllocError('Unable to load budget choices.'); },
     );
     return () => {
       cancelled = true;
@@ -485,6 +488,9 @@ export default function Console({ ingested, onBuildPage }: Props) {
       // Captured, not re-read after the await: the result below belongs to the
       // node that was targeted when the drag happened, even if the selection
       // has moved on by the time the engine answers.
+      const version = ++scoringVersion.current;
+      setError(null);
+      setScoring(false);
       const target = activeTriggerId;
       setWhatIf({ node: target, index: nextIndex, step: null });
       // Funding is applied against the baseline scenario, so an intervention
@@ -502,12 +508,15 @@ export default function Console({ ingested, onBuildPage }: Props) {
           STRESS_LEVELS[nextIndex],
           networkOverride,
         );
+        if (version !== scoringVersion.current) return;
         setWhatIf({ node: target, index: nextIndex, step: next });
         setError(null);
       } catch (cause) {
+        if (version !== scoringVersion.current) return;
+        setWhatIf(null);
         setError(cause instanceof Error ? cause.message : String(cause));
       } finally {
-        setScoring(false);
+        if (version === scoringVersion.current) setScoring(false);
       }
     },
     [activeTriggerId, baselineLevelIndex, networkOverride],
@@ -517,6 +526,12 @@ export default function Console({ ingested, onBuildPage }: Props) {
 
   const goTo = useCallback(
     async (next: StepId, select?: string) => {
+      scoringVersion.current++;
+      allocationVersion.current++;
+      setScoring(false);
+      setAllocating(false);
+      setError(null);
+      setWhatIf((old) => old?.step ? old : null);
       setStep(next);
       setReachedIndex((current) => Math.max(current, STEP_INDEX.get(next) ?? 0));
 
@@ -621,6 +636,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
    */
   const fund = useCallback(
     async (nodeId: string, amountCr: number) => {
+      const version = ++scoringVersion.current;
       setSelectedId(nodeId);
       setCounterfactual(false);
       try {
@@ -629,14 +645,17 @@ export default function Console({ ingested, onBuildPage }: Props) {
           [{ node_id: nodeId, amount_cr: amountCr }],
           networkOverride,
         );
+        if (version !== scoringVersion.current) return;
         setIntervention(result);
         setFunded({ node_id: nodeId, amount_cr: amountCr });
         setFundedAt(performance.now());
         setError(null);
       } catch (cause) {
+        if (version !== scoringVersion.current) return;
+        setWhatIf(null);
         setError(cause instanceof Error ? cause.message : String(cause));
       } finally {
-        setScoring(false);
+        if (version === scoringVersion.current) setScoring(false);
       }
     },
     [networkOverride],
@@ -649,18 +668,23 @@ export default function Console({ ingested, onBuildPage }: Props) {
    * this is one request and one plan — the frontend never decides who gets what.
    */
   const runAllocation = useCallback(async () => {
+    const version = ++allocationVersion.current;
+    if (budgetLevels[budgetIndex] === undefined) return;
     setAllocating(true);
     setAllocError(null);
     try {
-      setAllocation(await api.allocate(budgetLevels[budgetIndex], networkOverride));
+      const result = await api.allocate(budgetLevels[budgetIndex], networkOverride);
+      if (version !== allocationVersion.current) return;
+      setAllocation(result);
       // The graph marks what the money moved, on the same clock the single
       // funding uses.
       setFundedAt(performance.now());
     } catch (cause) {
+      if (version !== allocationVersion.current) return;
       setAllocError(cause instanceof Error ? cause.message : String(cause));
       setAllocation(null);
     } finally {
-      setAllocating(false);
+      if (version === allocationVersion.current) setAllocating(false);
     }
   }, [budgetIndex, budgetLevels, networkOverride]);
 
@@ -673,6 +697,11 @@ export default function Console({ ingested, onBuildPage }: Props) {
   }, []);
 
   const restart = useCallback(() => {
+    scoringVersion.current++;
+    allocationVersion.current++;
+    setScoring(false);
+    setAllocating(false);
+    setError(null);
     setIntervention(null);
     setCounterfactual(false);
     setFundedAt(null);
@@ -681,7 +710,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
     setWatchlist([]);
     setAllocation(null);
     setAllocError(null);
-    setBudgetIndex(2);
+    setBudgetIndex(Math.max(0, Math.min(2, budgetLevels.length - 1)));
     setWhatIf(null);
     setCascadeAt(null);
     setWaveIndex(-1);
@@ -689,7 +718,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
     setSheetNodeId(null);
     setReachedIndex(0);
     setStep('network');
-  }, []);
+  }, [budgetLevels.length]);
 
   // ---- The decision for the selected supplier ----------------------------
 
@@ -800,6 +829,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
           text: 'Everything else is dimmed. This is the chain by which a halt here reaches the anchor.',
         };
       case 'act':
+        if (!plan?.intervention) return { title: 'No eligible payment', text: 'No ranked supplier with a positive cost.' };
         if (!intervention)
           return {
             title: `${cr(plan?.intervention?.amount_cr ?? 0)} into ${shortName(
@@ -846,7 +876,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
       case 'path':
         return { label: 'Fund it', code: '07', to: 'act' as StepId };
       case 'act':
-        return intervention
+        return intervention || !plan?.intervention
           ? { label: 'Now spread a budget', code: '08', to: 'allocate' as StepId }
           : {
               label: `Release ${cr(plan?.intervention?.amount_cr ?? 0)}`,
@@ -932,6 +962,9 @@ export default function Console({ ingested, onBuildPage }: Props) {
     STEPS.filter((_, position) => position <= reachedIndex).map((entry) => entry.id),
   );
 
+  if (network && !network.nodes.length) {
+    return <div className="ff-error">No companies found. <button onClick={onBuildPage}>Choose a network</button></div>;
+  }
   if (error && !network) {
     return (
       <div className="ff-shell">
@@ -959,8 +992,8 @@ export default function Console({ ingested, onBuildPage }: Props) {
           </h1>
           <span className="ff-dataset">
             {ingested
-              ? `built from your upload · ${num(network?.meta.node_count ?? 0)} companies`
-              : `${api.live ? 'live engine' : 'committed engine output'} · schema ${
+              ? `${api.live ? 'built from your upload' : 'sample replay'} · ${num(network?.meta.node_count ?? 0)} companies`
+              : `${api.live ? 'live engine' : 'committed engine output'}${network?.meta.generator === 'mockgen' ? ' · synthetic' : ''} · schema ${
                   network?.meta.schema_version ?? '—'
                 }`}
           </span>
@@ -1109,7 +1142,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
           )}
         </main>
 
-        <aside className="ff-side">
+        <aside key={step + (intervention ? "-result" : "")} className="ff-side">
           {error && network && <div className="ff-error">{error}</div>}
 
           {/* ---- 01 CHAIN: the raw topology ---- */}
@@ -1203,6 +1236,8 @@ export default function Console({ ingested, onBuildPage }: Props) {
               busy={allocating}
               error={allocError}
               onBudget={(index_) => {
+                allocationVersion.current++;
+                setAllocating(false);
                 setBudgetIndex(index_);
                 setAllocation(null);
                 setAllocError(null);

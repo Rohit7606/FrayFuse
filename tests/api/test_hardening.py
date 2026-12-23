@@ -59,7 +59,8 @@ def test_engine_failure_500():
     assert response.status_code == 500
     data = response.json()
     assert data["error"] == "engine_failure"
-    assert "something broke unexpectedly" in data["detail"]
+    assert "something broke unexpectedly" not in data["detail"]
+    assert data["detail"]
 
 
 # ---------------------------------------------------------------------------

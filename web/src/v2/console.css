@@ -24,8 +24,6 @@
  * name wherever it appears, so nothing is ever colour-alone.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
-
 :root {
   /* ---- Surfaces ---- */
   --desk:      #F3F1E5;

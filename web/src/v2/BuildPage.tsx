@@ -310,7 +310,7 @@ export default function BuildPage({ onEnterConsole, onUseCommittedNetwork }: Pro
             <div className="ff-rail-sub">
               {report
                 ? 'One pass, shown in the order it happened'
-                : 'Upload a zip of collection CSVs'}
+                : api.live ? 'Upload a zip of collection CSVs' : 'Select a ZIP to replay the sample'}
             </div>
           </div>
 
@@ -380,7 +380,7 @@ export default function BuildPage({ onEnterConsole, onUseCommittedNetwork }: Pro
               </h2>
               <p>
                 {phase === 'idle' &&
-                  'A zip of collection CSVs — the whole folder is fine. Everything happens on this machine: nothing is fetched, nothing is uploaded anywhere, and no language model reads your files.'}
+                  (api.live ? 'The ZIP is sent to the configured API. Use authorized CSV files only.' : 'Demo replay. Your file is ignored. The result is a stored sample. Use live mode to process your own ZIP.')}
                 {phase === 'reading' && 'Unpacking, classifying and scoring in a single pass.'}
                 {(phase === 'log' || phase === 'building') &&
                   'The archive was processed in one pass and came back complete. These figures are its results, revealed in the order the work happened — not a progress bar.'}
@@ -458,7 +458,7 @@ export default function BuildPage({ onEnterConsole, onUseCommittedNetwork }: Pro
             <>
               <div className="ff-block">
                 <div className="ff-block-head">
-                  <h2 className="ff-h">What the upload held</h2>
+                  <h2 className="ff-h">{api.live ? 'What the upload held' : 'Sample archive contents'}</h2>
                   <span className="ff-h-note">{num(report.files_seen.length)} members</span>
                 </div>
                 <div className="ff-figures">

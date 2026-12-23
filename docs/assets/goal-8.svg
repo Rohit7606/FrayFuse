@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+<title id="title">Work and livelihoods</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+<path d="M0 0L10 5L0 10Z" fill="#4A473E"/></marker>
+</defs>
+
+<rect x="0" y="0" width="120" height="120" rx="6" fill="#A21942" stroke="none"/>
+<path d="M21 48H99V98H21ZM45 48V35H75V48M21 61L60 74L99 61M54 71V79H66V71" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

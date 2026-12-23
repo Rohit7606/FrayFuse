@@ -28,6 +28,7 @@ export function buildIndex(
   const byBuyer = new Map<string, Edge[]>();
 
   for (const edge of edges) {
+    if (edge.confidence && edge.confidence !== 'confirmed') continue;
     const out = bySupplier.get(edge.supplier_id);
     if (out) out.push(edge);
     else bySupplier.set(edge.supplier_id, [edge]);

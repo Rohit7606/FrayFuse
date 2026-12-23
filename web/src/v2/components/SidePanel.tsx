@@ -75,9 +75,7 @@ export function NetworkStats({ meta, nodes }: { meta: Meta; nodes: Node[] }) {
       </div>
 
       <p className="ff-note" style={{ marginTop: 14 }}>
-        {num(meta.node_count - observable)} of these file nothing an anchor can read. Tier-1
-        suppliers publish; the firms two and three tiers down are under no obligation to, and they
-        are where the cash runs out.
+        {num(meta.node_count - observable)} companies lack visible filings in this dataset. Their scores depend on the network and the assumed cash buffers.
       </p>
     </div>
   );
@@ -298,7 +296,7 @@ export function Dossier({
           >
             <Chip band={score.risk_band} />
             <span className="ff-rank-meta">
-              own {fmtScore(score.own_stress)} + inherited {fmtScore(score.inherited_stress)}
+              own {fmtScore(score.own_stress)} · incoming {fmtScore(score.inherited_stress)} before relief
             </span>
           </div>
 
@@ -383,11 +381,11 @@ export function Outcome({
           <div>
             <div className="ff-headline">{cr(fundedAmount)}</div>
             <p className="ff-note" style={{ marginTop: 4 }}>
-              into {shortName(fundedName)} removes {cr(delta.total_exposure_reduced_cr, 0)} of
-              exposure and moves {num(delta.nodes_improved)} companies to a better band.{' '}
-              {delta.nodes_worsened === 0
-                ? 'None got worse.'
-                : `${num(delta.nodes_worsened)} got worse.`}
+              for {shortName(fundedName)} reduces modeled exposure by{' '}
+              {cr(delta.total_exposure_reduced_cr)}. Fragility fell for {num(delta.nodes_improved)}{' '}
+              {delta.nodes_improved === 1 ? 'company' : 'companies'} and rose for{' '}
+              {delta.nodes_worsened ? num(delta.nodes_worsened) : 'none'}.{' '}
+              {num(moved.length)} {moved.length === 1 ? 'company' : 'companies'} changed risk bands.
             </p>
           </div>
 
@@ -518,9 +516,7 @@ export function VisibilityBreakdown({ nodes, meta }: { nodes: Node[]; meta: Meta
       </div>
 
       <p className="ff-note" style={{ marginTop: 14 }}>
-        Everything dimmed on the graph is a firm nobody upstream has filings for. Tier-1 suppliers
-        publish because they are large enough to be obligated. The firms two and three tiers down
-        are under no such obligation — and they are where the cash runs out.
+        Dimmed companies have no visible filings here. Missing information leaves their own payment behaviour unknown.
       </p>
     </div>
   );

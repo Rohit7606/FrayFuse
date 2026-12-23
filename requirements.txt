@@ -1,14 +1,12 @@
-# FrayFuse Python dependencies
-# Intentionally short. Do not add without justification in the PR.
-# See AGENTS.md §5.1
-
-networkx
-numpy
-pandas
-fastapi
-python-multipart  # multipart/form-data parsing for POST /api/ingest (AGENTS.md 1.5). FastAPI requires it for UploadFile; there is no stdlib path
-uvicorn
-pydantic
-pytest
-ruff
-jsonschema
+# Verified Python 3.12 direct dependencies, including TestClient transport.
+fastapi==0.168.4
+httpx==0.29.0
+jsonschema==4.26.0
+networkx==3.7
+numpy==2.5.5
+pandas==3.1.2
+pydantic==2.14.4
+pytest==9.2.0
+python-multipart==0.0.37
+ruff==0.17.8
+uvicorn==0.58.0

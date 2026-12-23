@@ -121,3 +121,17 @@ describe('offline what-if targeting', () => {
     }
   });
 });
+
+
+describe('replay integrity', () => {
+  it('replays the documented intervention', async () => {
+    const payment = (await api.demoScenario()).intervention;
+    expect((await api.intervene([payment])).delta.total_intervention_cost_cr).toBe(payment.amount_cr);
+  });
+  it('rejects an unsupported payment instead of reporting a different result', async () => {
+    await expect(api.intervene([{ node_id: 'N118', amount_cr: 1 }])).rejects.toThrow('replay');
+  });
+  it('never forwards a supplied network to an API during replay', async () => {
+    await expect(api.baseline(await api.network())).rejects.toThrow('live');
+  });
+});

@@ -38,6 +38,8 @@ config.py.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import ROUND_DOWN, Decimal
+from math import isfinite
 from typing import Any
 
 from engine import config
@@ -94,6 +96,10 @@ def allocate_budget(
     and the objective it moved.  Pure and deterministic: the same network, budget
     and scenario always produce the same allocation.
     """
+    if not isfinite(budget_cr) or budget_cr < 0:
+        raise ValueError("budget_cr must be finite and nonnegative")
+    # Never round a fractional budget up to the next funding unit.
+    budget_cr = float(Decimal(str(budget_cr)).quantize(Decimal("0.01"), rounding=ROUND_DOWN))
     base_scenario = base_scenario or Scenario()
 
     before = score_network(network, base_scenario)

@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -90,9 +91,12 @@ def _number(row: dict[str, str], field: str) -> float | None:
     if value.lower() in {"nil", "none"}:
         return 0.0
     try:
-        return float(value.replace(",", ""))
-    except ValueError:
-        return None
+        number = float(value.replace(",", ""))
+    except ValueError as exc:
+        raise TransformError(f"invalid numeric cell in {field}") from exc
+    if not math.isfinite(number):
+        raise TransformError(f"non-finite number in {field}")
+    return number
 
 
 def _boolean(row: dict[str, str], field: str) -> bool | None:
@@ -114,6 +118,9 @@ def _node_id(index: int) -> str:
 
 def build_id_map(companies: list[dict[str, str]]) -> dict[str, str]:
     """company_id -> node_id, ordered deterministically by company_id."""
+    ids = [row["company_id"].strip() for row in companies]
+    if not all(ids) or len(ids) != len(set(ids)):
+        raise TransformError("companies.csv needs unique, nonempty company_id values")
     return {
         row["company_id"]: _node_id(position)
         for position, row in enumerate(

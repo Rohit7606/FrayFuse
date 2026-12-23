@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="30" viewBox="0 0 104 30" role="img" aria-label="NetworkX">
+  <rect x=".5" y=".5" width="103" height="29" rx="5.5" fill="#141414" stroke="#55534C"/>
+  <circle cx="13" cy="15" r="3.5" fill="#D2FF5C"/>
+  <text x="24" y="20" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" textLength="68" lengthAdjust="spacingAndGlyphs" fill="#F3F1E5">NetworkX</text>
+</svg>

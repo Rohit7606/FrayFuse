@@ -474,6 +474,7 @@ export function BudgetPanel({
   onSelect: (nodeId: string) => void;
 }) {
   const budget = budgets[budgetIndex];
+  if (budget === undefined) return <p role="status">{error ?? 'No budget available for this network.'}</p>;
 
   return (
     <div className="ff-block">
