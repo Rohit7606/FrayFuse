@@ -442,7 +442,7 @@ export default function GraphStage({
       };
     }
     return fitWithInset(700, 46);
-  }, [mode, pathNodeIds, fitWithInset]);
+  }, [mode, pathNodeIds, fitWithInset, size.width, size.height]);
 
   /**
    * 0 → not yet, 1 → fully arrived.

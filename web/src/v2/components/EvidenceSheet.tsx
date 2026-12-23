@@ -142,7 +142,7 @@ export default function EvidenceSheet({
   const header = (
     <>
       <div className="ff-sheet-head">
-        <span className="ff-sheet-kind">evidence · published filings</span>
+        <span className="ff-sheet-kind">evidence · {latest?.data_source === 'real' ? 'filing data' : latest ? 'synthetic example' : 'no filing'}</span>
         <span className="ff-sheet-actions">
           {onContinue && (
             <button

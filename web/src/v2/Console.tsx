@@ -993,7 +993,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
           <span className="ff-dataset">
             {ingested
               ? `${api.live ? 'built from your upload' : 'sample replay'} · ${num(network?.meta.node_count ?? 0)} companies`
-              : `${api.live ? 'live engine' : 'committed engine output'} · schema ${
+              : `${api.live ? 'live engine' : 'committed engine output'}${network?.meta.generator === 'mockgen' ? ' · synthetic' : ''} · schema ${
                   network?.meta.schema_version ?? '—'
                 }`}
           </span>
@@ -1142,7 +1142,7 @@ export default function Console({ ingested, onBuildPage }: Props) {
           )}
         </main>
 
-        <aside className="ff-side">
+        <aside key={step + (intervention ? "-result" : "")} className="ff-side">
           {error && network && <div className="ff-error">{error}</div>}
 
           {/* ---- 01 CHAIN: the raw topology ---- */}
