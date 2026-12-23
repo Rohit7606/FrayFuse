@@ -6,6 +6,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from engine.graph import build_graph
+
 NodeId = Annotated[str, Field(pattern=r"^N[0-9]{3,}$")]
 EdgeId = Annotated[str, Field(pattern=r"^E[0-9]{3,}$")]
 
@@ -25,7 +27,7 @@ ActionKind = Literal["fund", "derisk", "monitor", "none"]
 
 
 class Meta(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     schema_version: Literal["1.0", "1.1"]
     generated_at: datetime
@@ -39,7 +41,7 @@ class Meta(BaseModel):
 
 
 class Node(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     name: Annotated[str, Field(min_length=3)]
@@ -60,7 +62,7 @@ class Node(BaseModel):
 
 
 class Edge(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     edge_id: EdgeId
     supplier_id: NodeId
@@ -77,7 +79,7 @@ class Edge(BaseModel):
 
 
 class StressSignal(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     fy: Annotated[str, Field(pattern=r"^FY[0-9]{2}$")]
@@ -110,16 +112,32 @@ class StressSignal(BaseModel):
 
 
 class NetworkInput(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     meta: Meta
     nodes: list[Node]
     edges: list[Edge]
     stress_signals: list[StressSignal]
 
+    @model_validator(mode="after")
+    def validate_network(self) -> "NetworkInput":
+        """Reject inconsistent inputs before scoring, including unlinked observations."""
+        if (self.meta.node_count, self.meta.edge_count) != (len(self.nodes), len(self.edges)):
+            raise ValueError("network counts disagree with meta")
+        graph = build_graph(self.model_dump(mode="json"))
+        if any(e.supplier_id not in graph or e.buyer_id not in graph for e in self.edges):
+            raise ValueError("unknown endpoint")
+        seen = set()
+        for signal in self.stress_signals:
+            key = (signal.node_id, signal.fy)
+            if signal.node_id not in graph or key in seen:
+                raise ValueError("unknown or duplicate company-year observation")
+            seen.add(key)
+        return self
+
 
 class ReasonFactor(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     kind: str
     detail: str
@@ -127,7 +145,7 @@ class ReasonFactor(BaseModel):
 
 
 class SubstitutionCandidate(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     name: str
@@ -142,7 +160,7 @@ class SubstitutionCandidate(BaseModel):
 
 
 class Score(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     own_stress: Annotated[float, Field(ge=0.0, le=1.0)]
@@ -174,7 +192,7 @@ class Score(BaseModel):
 
 
 class BandCounts(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     critical: Annotated[int, Field(ge=0)]
     high: Annotated[int, Field(ge=0)]
@@ -189,7 +207,7 @@ class AnchorDisruption(BaseModel):
     hundred score objects for the three anchors.
     """
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     supply_disruption: Annotated[float, Field(ge=0.0, le=1.0)]
@@ -199,7 +217,7 @@ class AnchorDisruption(BaseModel):
 
 
 class Summary(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     total_nodes: int
     at_risk_count: int
@@ -214,7 +232,7 @@ class Summary(BaseModel):
 
 
 class ScoredNetwork(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     meta: Meta
     nodes: list[Node]
@@ -225,7 +243,7 @@ class ScoredNetwork(BaseModel):
 
 
 class StressOverride(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     # Bounded, so an out-of-range value is a readable 422 rather than being
@@ -234,7 +252,7 @@ class StressOverride(BaseModel):
 
 
 class Intervention(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     # Funding cannot be negative. Unbounded, this reached compute_delta and
@@ -249,7 +267,7 @@ class Intervention(BaseModel):
 
 
 class Scenario(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     stress_overrides: list[StressOverride] = Field(default_factory=list)
     interventions: list[Intervention] = Field(default_factory=list)
@@ -266,7 +284,7 @@ class Scenario(BaseModel):
 
 
 class SimulateRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     scenario: Scenario
     # Score THIS network instead of the one the server loaded at startup.
@@ -282,7 +300,7 @@ class SimulateRequest(BaseModel):
 
 
 class InterveneRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     interventions: list[Intervention]
     baseline_scenario: Scenario | None = None
@@ -308,7 +326,7 @@ class IngestReport(BaseModel):
     which is the product's own thesis.
     """
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     files_seen: list[str]
     files_used: dict[str, str]
@@ -325,7 +343,7 @@ class IngestReport(BaseModel):
 
 
 class NetworkResponse(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     meta: Meta
     nodes: list[Node]
@@ -342,7 +360,7 @@ class NetworkResponse(BaseModel):
 
 
 class AtRiskResponse(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     meta: Meta
     ranking: list[str]
@@ -358,14 +376,14 @@ class IngestResponse(ScoredNetwork):
     to send it with the scenario requests that follow (see SimulateRequest).
     """
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     stress_signals: list[StressSignal] = Field(default_factory=list)
     ingest_report: IngestReport
 
 
 class PerNodeDelta(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     fragility_before: float
@@ -375,7 +393,7 @@ class PerNodeDelta(BaseModel):
 
 
 class Delta(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     nodes_improved: Annotated[int, Field(ge=0)]
     nodes_worsened: Annotated[int, Field(ge=0)]
@@ -385,7 +403,7 @@ class Delta(BaseModel):
 
 
 class InterveneResponse(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     before: ScoredNetwork
     after: ScoredNetwork
@@ -393,7 +411,7 @@ class InterveneResponse(BaseModel):
 
 
 class ErrorResponse(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     error: str
     detail: str
@@ -408,7 +426,7 @@ class ErrorResponse(BaseModel):
 class TriageStatus(BaseModel):
     """One of the two readings behind a queue, stated separately."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     kind: Literal["fragility", "replaceability"]
     verdict: Literal["fragile", "holding", "irreplaceable", "replaceable"]
@@ -418,7 +436,7 @@ class TriageStatus(BaseModel):
 class ReviewTrigger(BaseModel):
     """A threshold that, once crossed, moves a watched supplier to the funding queue."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     metric: Literal["fragility", "criticality", "alternatives", "buyer_own_stress"]
     current: float
@@ -429,7 +447,7 @@ class ReviewTrigger(BaseModel):
 class PlanDependency(BaseModel):
     """The buyer this supplier most depends on, and whether it is the origin."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     buyer_id: NodeId
     buyer_name: str
@@ -450,7 +468,7 @@ class RecommendedAction(BaseModel):
     reason they are kept apart everywhere else in this contract.
     """
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     kind: ActionKind
     label: str
@@ -460,7 +478,7 @@ class RecommendedAction(BaseModel):
 class DeriskPlan(BaseModel):
     """What to do about one supplier, and what would change the answer."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     name: str
@@ -486,7 +504,7 @@ class DeriskPlan(BaseModel):
 
 
 class DeriskRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     scenario: Scenario | None = None
@@ -502,7 +520,7 @@ class DeriskRequest(BaseModel):
 class Allocation(BaseModel):
     """One supplier's share of the budget, and what it bought."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     node_id: NodeId
     name: str
@@ -525,7 +543,7 @@ class Allocation(BaseModel):
 class AllocationObjective(BaseModel):
     """What the allocation was optimised against, before and after."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     metric: Literal["anchor_inflow_at_risk_cr"]
     before_cr: float
@@ -534,7 +552,7 @@ class AllocationObjective(BaseModel):
 
 
 class AllocateRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     # Bounded above so a mistyped budget cannot turn into a scoring run per
     # rupee, and below at 0 because a negative budget is not a request.
@@ -556,7 +574,7 @@ class AllocateResponse(BaseModel):
     the comparison needs.
     """
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
 
     budget_cr: float
     allocated_cr: float

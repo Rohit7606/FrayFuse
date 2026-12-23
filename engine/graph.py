@@ -15,6 +15,7 @@ treats a duplicate pair as a contract violation and raises.
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import networkx as nx
@@ -83,6 +84,8 @@ def build_graph(network: dict[str, Any]) -> nx.DiGraph:
     graph = nx.DiGraph()
 
     for node in sorted(network["nodes"], key=lambda n: n["node_id"]):
+        if node["node_id"] in graph:
+            raise ValueError(f"duplicate node_id {node['node_id']}")
         graph.add_node(
             node["node_id"],
             tier=node["tier"],
@@ -98,6 +101,15 @@ def build_graph(network: dict[str, Any]) -> nx.DiGraph:
     seen: dict[tuple[str, str], str] = {}
     exposure_sum: dict[str, float] = {}
 
+    edge_ids = set()
+    for edge in network["edges"]:
+        if edge["edge_id"] in edge_ids:
+            raise DuplicateEdgeError(f"duplicate edge_id {edge['edge_id']}")
+        edge_ids.add(edge["edge_id"])
+        if not 0 <= edge["exposure_pct"] <= 1:
+            raise ValueError("exposure_pct must be in [0, 1]")
+        if not math.isfinite(edge["annual_value_cr"]) or edge["annual_value_cr"] < 0:
+            raise ValueError("annual_value_cr must be finite and nonnegative")
     for edge in propagating_edges(network["edges"]):
         supplier_id, buyer_id = edge["supplier_id"], edge["buyer_id"]
 

@@ -18,6 +18,7 @@ import logging
 import os
 import tempfile
 import time
+import zipfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated
@@ -40,6 +41,7 @@ from api.models import (
     InterveneRequest,
     InterveneResponse,
     Intervention,
+    NetworkInput,
     NetworkResponse,
     Scenario,
     ScoredNetwork,
@@ -152,14 +154,19 @@ async def unknown_node_handler(request: Request, exc: UnknownNodeError) -> JSONR
     return errors.unknown_node(exc.node_id)
 
 
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Exclude raw input, including non-finite numbers, from JSON errors."""
+    return JSONResponse(status_code=422, content={"detail": [
+        {k: issue[k] for k in ("loc", "msg", "type")} for issue in exc.errors()
+    ]})
+
+
 @app.exception_handler(Exception)
 async def catch_all_handler(request: Request, exc: Exception) -> JSONResponse:
     """Catch-all for unexpected exceptions — structured 500, not a default error page."""
-    # Let pydantic's RequestValidationError pass through as 422
-    if isinstance(exc, RequestValidationError):
-        raise exc
-    logger.exception("Unhandled exception: %s", exc)
-    return errors.engine_failure(str(exc))
+    logger.error("Scoring failed (%s)", type(exc).__name__)
+    return errors.engine_failure("Unable to complete the calculation.")
 
 
 # ---------------------------------------------------------------------------
@@ -348,8 +355,11 @@ async def ingest(file: Annotated[UploadFile, File()]):
     with tempfile.TemporaryDirectory(prefix="frayfuse-ingest-") as workdir:
         try:
             network, report = ingest_zip(data, Path(workdir))
+            NetworkInput.model_validate(network)
         except IngestError as exc:
             return errors.invalid_upload(str(exc))
+        except (ValueError, zipfile.BadZipFile, UnicodeError, RuntimeError, EOFError):
+            return errors.invalid_upload("Check archive integrity and network data.")
 
         scored = scoring.simulate(network, Scenario())
 

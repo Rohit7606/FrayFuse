@@ -119,6 +119,9 @@ def apply_interventions(
     pinned: dict[str, float] = {}
     for node_id in sorted(interventions):
         amount = interventions[node_id]
+        # Zero funding must not pin a node against relief from another intervention.
+        if amount == 0:
+            continue
         cost = intervention_cost(graph, node_id, baseline.fragility[node_id])
         coverage = coverage_for(amount, cost)
         relieved = baseline.inherited[node_id] * (1.0 - coverage)
