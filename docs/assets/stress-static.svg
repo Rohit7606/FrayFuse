@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="742" viewBox="0 0 1080 742" role="img" aria-labelledby="title">
+<title id="title">Three synthetic scenarios. Funding N042 also relieves N118.</title>
+<defs>
+<radialGradient id="field" cx="76%" cy="48%" r="68%">
+<stop stop-color="#234736"/><stop offset=".57" stop-color="#14231d"/><stop offset="1" stop-color="#111411"/>
+</radialGradient>
+<radialGradient id="halo">
+<stop stop-color="#d2ff5c" stop-opacity=".38"/><stop offset="1" stop-color="#d2ff5c" stop-opacity="0"/>
+</radialGradient>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M0 0L10 5L0 10Z" fill="#d2ff5c"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="742" rx="24" fill="url(#field)" stroke="none" stroke-width="2"/>
+<text x="46" y="64" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#f3f1e5">Payment stress travels against goods</text>
+<text x="46" y="108" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="24" font-weight="500" fill="#b5c6b8">Seed 42  /  Selected links  /  Values show fragility</text>
+<text x="44" y="222" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#d2ff5c">01   Trigger off</text>
+<text x="44" y="259" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="23" font-weight="500" fill="#b5c6b8">N007 at zero</text>
+<path d="M459 231C518 231 510 170 573 170" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M459 231C518 231 510 231 573 231" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M459 231C518 231 510 292 573 292" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M773 231H847" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="260" y="207" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="356" y="239" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N007 0.0000</text>
+<rect x="579" y="146" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="675" y="178" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N203 0.0000</text>
+<rect x="579" y="207" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="675" y="239" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N042 0.0000</text>
+<rect x="579" y="268" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="675" y="300" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N087 0.0000</text>
+<rect x="853" y="207" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="949" y="239" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N118 0.0000</text>
+<text x="44" y="414" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#d2ff5c">02   Baseline</text>
+<text x="44" y="451" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="23" font-weight="500" fill="#b5c6b8">N042 critical</text>
+<path d="M459 423C518 423 510 362 573 362" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M459 423C518 423 510 423 573 423" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M459 423C518 423 510 484 573 484" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M773 423H847" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="260" y="399" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="356" y="431" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N007 0.7500</text>
+<rect x="579" y="338" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="675" y="370" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N203 0.2230</text>
+<rect x="579" y="399" width="193" height="48" rx="12" fill="#ff916e" stroke="none" stroke-width="2"/>
+<text x="675" y="431" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#141714">N042 0.3498</text>
+<rect x="579" y="460" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="675" y="492" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N087 0.2128</text>
+<rect x="853" y="399" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="949" y="431" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N118 0.1721</text>
+<text x="44" y="606" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="600" fill="#d2ff5c">03   Fund N042</text>
+<text x="44" y="643" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="23" font-weight="500" fill="#b5c6b8">₹2.04 crore</text>
+<path d="M459 615C518 615 510 554 573 554" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M459 615C518 615 510 615 573 615" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M459 615C518 615 510 676 573 676" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M773 615H847" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="260" y="591" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="356" y="623" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N007 0.7500</text>
+<rect x="579" y="530" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="675" y="562" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N203 0.2230</text>
+<rect x="579" y="591" width="193" height="48" rx="12" fill="#d2ff5c" stroke="none" stroke-width="2"/>
+<text x="675" y="623" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#141714">N042 0.0000</text>
+<rect x="579" y="652" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="675" y="684" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N087 0.2128</text>
+<rect x="853" y="591" width="193" height="48" rx="12" fill="#263d32" stroke="none" stroke-width="2"/>
+<text x="949" y="623" text-anchor="middle" font-family="Consolas,Menlo,monospace" font-size="23" font-weight="600" fill="#f3f1e5">N118 0.0000</text>
+</svg>

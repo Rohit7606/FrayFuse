@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="918" viewBox="0 0 1080 918" role="img" aria-labelledby="title">
+<title id="title">Live allocation request, from a network to the React console</title>
+<defs>
+<radialGradient id="field" cx="76%" cy="48%" r="68%">
+<stop stop-color="#234736"/><stop offset=".57" stop-color="#14231d"/><stop offset="1" stop-color="#111411"/>
+</radialGradient>
+<radialGradient id="halo">
+<stop stop-color="#d2ff5c" stop-opacity=".38"/><stop offset="1" stop-color="#d2ff5c" stop-opacity="0"/>
+</radialGradient>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M0 0L10 5L0 10Z" fill="#d2ff5c"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="918" rx="24" fill="url(#field)" stroke="none" stroke-width="2"/>
+<text x="48" y="66" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#f3f1e5">From filings to a funding decision</text>
+<text x="48" y="111" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="24" font-weight="500" fill="#d2ff5c">FrayFuse   /   Live request path</text>
+<rect x="48" y="155" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="48" y="150" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="72" y="185" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#d2ff5c">01   DATA</text>
+<text x="72" y="229" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">Network input</text>
+<text x="72" y="267" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Seed file or CSV transform</text>
+<rect x="576" y="155" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="576" y="150" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="600" y="185" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#d2ff5c">02   API</text>
+<text x="600" y="229" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">FastAPI</text>
+<text x="600" y="267" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Validate scenario + graph</text>
+<path d="M508 221h62" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M804 294v43" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="48" y="347" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="48" y="342" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="72" y="377" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#ff916e">04   ENGINE</text>
+<text x="72" y="421" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">Payment stress</text>
+<text x="72" y="459" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Buyer → supplier · iterate</text>
+<rect x="576" y="347" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="576" y="342" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="600" y="377" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#ff916e">03   GRAPH</text>
+<text x="600" y="421" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">NetworkX</text>
+<text x="600" y="459" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Confirmed supplier → buyer</text>
+<path d="M572 413h-62" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M276 486v43" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="48" y="539" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="48" y="534" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="72" y="569" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#ff916e">05   SCORING</text>
+<text x="72" y="613" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">Rank and trace</text>
+<text x="72" y="651" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Fragility × criticality</text>
+<rect x="576" y="539" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="576" y="534" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="600" y="569" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#ff916e">06   SCENARIOS</text>
+<text x="600" y="613" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">Fund and rescore</text>
+<text x="600" y="651" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Compare anchor inflow</text>
+<path d="M508 605h62" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M804 678v43" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="48" y="731" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="48" y="726" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="72" y="761" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#d2ff5c">08   BROWSER</text>
+<text x="72" y="805" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">React + Canvas</text>
+<text x="72" y="843" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Explore tiers and paths</text>
+<rect x="576" y="731" width="456" height="142" rx="18" fill="#101912" stroke="none" stroke-width="2"/>
+<rect x="576" y="726" width="456" height="142" rx="18" fill="#202f28" stroke="#4d6958" stroke-width="2"/>
+<text x="600" y="761" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="20" font-weight="600" fill="#d2ff5c">07   RESPONSE</text>
+<text x="600" y="805" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700" fill="#f3f1e5">Typed JSON</text>
+<text x="600" y="843" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">Scores, deltas or allocation</text>
+<path d="M572 797h-62" fill="none" stroke="#d2ff5c" stroke-width="3" marker-end="url(#tip)"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="580" viewBox="0 0 1080 580" role="img" aria-labelledby="title">
+<title id="title">Estimated annual inflow at risk before and after a simulated allocation</title>
+<defs>
+<radialGradient id="field" cx="76%" cy="48%" r="68%">
+<stop stop-color="#234736"/><stop offset=".57" stop-color="#14231d"/><stop offset="1" stop-color="#111411"/>
+</radialGradient>
+<radialGradient id="halo">
+<stop stop-color="#d2ff5c" stop-opacity=".38"/><stop offset="1" stop-color="#d2ff5c" stop-opacity="0"/>
+</radialGradient>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+<path d="M0 0L10 5L0 10Z" fill="#d2ff5c"/></marker>
+</defs>
+<rect x="0" y="0" width="1080" height="580" rx="24" fill="url(#field)" stroke="none" stroke-width="2"/>
+<text x="46" y="66" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="41" font-weight="700" fill="#f3f1e5">A ₹5 crore constraint</text>
+<text x="46" y="111" text-anchor="start" font-family="Consolas,Menlo,monospace" font-size="24" font-weight="500" fill="#b5c6b8">Seed 42  /  Greedy selection order</text>
+<rect x="46" y="150" width="184" height="103" rx="14" fill="#243d30" stroke="none" stroke-width="2"/>
+<text x="66" y="188" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">N118</text>
+<text x="66" y="229" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="29" font-weight="700" fill="#d2ff5c">₹0.39 cr</text>
+<rect x="247" y="150" width="184" height="103" rx="14" fill="#243d30" stroke="none" stroke-width="2"/>
+<text x="267" y="188" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">N042</text>
+<text x="267" y="229" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="29" font-weight="700" fill="#d2ff5c">₹2.04 cr</text>
+<rect x="448" y="150" width="184" height="103" rx="14" fill="#243d30" stroke="none" stroke-width="2"/>
+<text x="468" y="188" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">N381</text>
+<text x="468" y="229" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="29" font-weight="700" fill="#d2ff5c">₹0.62 cr</text>
+<rect x="649" y="150" width="184" height="103" rx="14" fill="#243d30" stroke="none" stroke-width="2"/>
+<text x="669" y="188" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">N348</text>
+<text x="669" y="229" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="29" font-weight="700" fill="#d2ff5c">₹0.74 cr</text>
+<rect x="850" y="150" width="184" height="103" rx="14" fill="#243d30" stroke="none" stroke-width="2"/>
+<text x="870" y="188" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="25" font-weight="500" fill="#b5c6b8">N387</text>
+<text x="870" y="229" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="29" font-weight="700" fill="#d2ff5c">₹1.21 cr</text>
+<text x="46" y="322" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="600" fill="#f3f1e5">Modeled annual anchor inflow at risk</text>
+<text x="46" y="389" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="27" font-weight="500" fill="#f3f1e5">Before</text>
+<rect x="180" y="360" width="593" height="36" rx="8" fill="#304139" stroke="none" stroke-width="2"/>
+<rect x="180" y="360" width="593.0" height="36" rx="8" fill="#ff916e" stroke="none" stroke-width="2"/>
+<text x="1034" y="389" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ff916e">₹1,378.54 cr</text>
+<text x="46" y="463" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="27" font-weight="500" fill="#f3f1e5">After</text>
+<rect x="180" y="434" width="593" height="36" rx="8" fill="#304139" stroke="none" stroke-width="2"/>
+<rect x="180" y="434" width="199.820360671435" height="36" rx="8" fill="#d2ff5c" stroke="none" stroke-width="2"/>
+<text x="1034" y="463" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#d2ff5c">₹464.52 cr</text>
+<text x="46" y="540" text-anchor="start" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="24" font-weight="500" fill="#b5c6b8">Joint rerun  /  Synthetic scenario  /  No optimality guarantee</text>
+</svg>
