@@ -351,7 +351,7 @@ export default function GraphStage({
         // stratum horizontally and keeps linked partners near each other.
         fy: bandY(node.tier) + subRowOffset(node.node_id, tierSize.get(node.tier) ?? 1),
       })) as GraphNode[],
-      links: edges.map((edge) => ({
+      links: edges.filter((edge) => !edge.confidence || edge.confidence === 'confirmed').map((edge) => ({
         ...edge,
         source: edge.supplier_id,
         target: edge.buyer_id,

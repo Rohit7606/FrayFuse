@@ -38,6 +38,7 @@ if (-not (Test-Path "web/node_modules")) {
 }
 
 $env:FRAYFUSE_NETWORK = $Network
+$env:VITE_API_BASE = "http://127.0.0.1:$Port"
 Write-Host "FrayFuse demo" -ForegroundColor Cyan
 Write-Host "  network  $Network"
 Write-Host "  api      http://localhost:$Port"
@@ -72,7 +73,7 @@ try {
 
     Write-Host "API healthy, starting frontend..." -ForegroundColor Green
     Set-Location (Join-Path $repo "web")
-    npm run dev:live
+    npm run dev:live -- --strictPort
 }
 finally {
     if ($api -and -not $api.HasExited) {

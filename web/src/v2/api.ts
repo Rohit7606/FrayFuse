@@ -84,7 +84,9 @@ async function post<T>(path: string, body: unknown): Promise<T> {
         error?: { message?: string };
         detail?: string;
       };
-      detail = payload?.error?.message ?? payload?.detail ?? detail;
+      detail = Array.isArray(payload.detail)
+        ? payload.detail.map((item) => item.msg).join('; ')
+        : payload?.error?.message ?? payload?.detail ?? detail;
     } catch {
       /* non-JSON error body; the status text is all there is */
     }
@@ -140,7 +142,8 @@ export const api = {
    * of two and nothing has to be reconstructed on this side.
    */
   async baseline(network?: NetworkOverride): Promise<ScoredNetwork> {
-    if (LIVE || network) {
+    if (!LIVE && network) throw new Error('Custom networks require live mode.');
+    if (LIVE) {
       return post<ScoredNetwork>('/api/simulate', {
         scenario: { stress_overrides: [], interventions: [] },
         ...overrideBody(network),
@@ -240,16 +243,16 @@ export const api = {
       });
     }
 
-    // Offline, against an ingested network. The whole offline ingest path is
-    // one canned scenario — api.ingest returns the committed response whatever
-    // zip is chosen — so the matching committed intervention is the consistent
-    // answer here. It funds that network's own top-ranked supplier at the
-    // engine's own cost, which is exactly what the console asks for.
-    if (network) {
-      return (await import('../mocks/ingest-intervene.json'))
-        .default as unknown as InterveneResponse;
+    // Replay only the exact payment for which a before/after pair exists.
+    const replay = (network
+      ? (await import('../mocks/ingest-intervene.json')).default
+      : (await import('../mocks/intervene.json')).default) as unknown as InterveneResponse;
+    const expectedId = network ? replay.before.ranking[0] : (await this.demoScenario()).intervention.node_id;
+    if (interventions.length !== 1 || interventions[0].node_id !== expectedId ||
+        interventions[0].amount_cr !== replay.delta.total_intervention_cost_cr) {
+      throw new Error('This payment is unavailable in replay mode. Use the live API.');
     }
-    return (await import('../mocks/intervene.json')).default as unknown as InterveneResponse;
+    return replay;
   },
 
   /**
